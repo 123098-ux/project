@@ -1,0 +1,21 @@
+ls /dev/ttyUSB* /dev/ttyACM*  - to detect the port
+
+hostname -I        - wifi ip adress
+
+
+
+to run the project
+------------------------
+
+connect to android phns hotspot
+
+ssh talksy@RPI4     - to enter rasberry pi
+password:Talksy@123  
+
+sudo systemctl start entrique.service    -start project
+
+
+hostname -I                                - wifi ip adress
+
+sudo systemctl stop entrique.service
+

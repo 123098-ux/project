@@ -1,0 +1,65 @@
+/home/talksy/entrique/venv/lib/python3.11/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator MinMaxScaler from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+/home/talksy/entrique/venv/lib/python3.11/site-packages/sklearn/base.py:463: InconsistentVersionWarning: Trying to unpickle estimator LabelEncoder from version 1.6.1 when using version 1.8.0. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+INFO:     Started server process [25788]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+/home/talksy/entrique/venv/lib/python3.11/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but MinMaxScaler was fitted with feature names
+  warnings.warn(
+⏳ Loading ENTRIQ Brain...
+INFO:     192.168.0.114:56275 - "GET / HTTP/1.1" 200 OK
+/home/talksy/entrique/main.py:213: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+  latest_system_state["sensor_data"] = data.dict()
+INFO:     127.0.0.1:60082 - "POST /update_sensors HTTP/1.1" 200 OK
+/home/talksy/entrique/venv/lib/python3.11/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but MinMaxScaler was fitted with feature names
+  warnings.warn(
+/home/talksy/entrique/main.py:213: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+  latest_system_state["sensor_data"] = data.dict()
+INFO:     127.0.0.1:50892 - "POST /update_sensors HTTP/1.1" 200 OK
+INFO:     192.168.0.114:56277 - "GET /get_status HTTP/1.1" 200 OK
+INFO:     192.168.0.114:56277 - "GET /get_status HTTP/1.1" 200 OK
+/home/talksy/entrique/venv/lib/python3.11/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but MinMaxScaler was fitted with feature names
+  warnings.warn(
+INFO:     192.168.0.114:56277 - "GET /get_status HTTP/1.1" 200 OK
+/home/talksy/entrique/main.py:213: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+  latest_system_state["sensor_data"] = data.dict()
+INFO:     127.0.0.1:50904 - "POST /update_sensors HTTP/1.1" 200 OK
+INFO:     192.168.0.114:56277 - "GET /get_status HTTP/1.1" 200 OK
+INFO:     192.168.0.114:56277 - "GET /get_status HTTP/1.1" 200 OK
+/home/talksy/entrique/venv/lib/python3.11/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but MinMaxScaler was fitted with feature names
+  warnings.warn(
+/home/talksy/entrique/main.py:213: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+  latest_system_state["sensor_data"] = data.dict()
+INFO:     127.0.0.1:50912 - "POST /update_sensors HTTP/1.1" 200 OK
+INFO:     192.168.0.114:56277 - "GET /get_status HTTP/1.1" 200 OK
+INFO:     192.168.0.114:56277 - "GET /get_status HTTP/1.1" 200 OK
+/home/talksy/entrique/venv/lib/python3.11/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but MinMaxScaler was fitted with feature names
+  warnings.warn(
+/home/talksy/entrique/main.py:213: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+  latest_system_state["sensor_data"] = data.dict()
+INFO:     127.0.0.1:50920 - "POST /update_sensors HTTP/1.1" 200 OK
+INFO:     192.168.0.114:56277 - "GET /get_status HTTP/1.1" 200 OK
+INFO:     192.168.0.114:56277 - "GET /get_status HTTP/1.1" 200 OK
+/home/talksy/entrique/venv/lib/python3.11/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but MinMaxScaler was fitted with feature names
+  warnings.warn(
+/home/talksy/entrique/main.py:213: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+  latest_system_state["sensor_data"] = data.dict()
+INFO:     127.0.0.1:50934 - "POST /update_sensors HTTP/1.1" 200 OK
+/home/talksy/entrique/venv/lib/python3.11/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but MinMaxScaler was fitted with feature names
+  warnings.warn(
+/home/talksy/entrique/main.py:213: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+  latest_system_state["sensor_data"] = data.dict()
+INFO:     127.0.0.1:36556 - "POST /update_sensors HTTP/1.1" 200 OK
+/home/talksy/entrique/venv/lib/python3.11/site-packages/sklearn/utils/validation.py:2691: UserWarning: X does not have valid feature names, but MinMaxScaler was fitted with feature names
+  warnings.warn(
+/home/talksy/entrique/main.py:213: PydanticDeprecatedSince20: The `dict` method is deprecated; use `model_dump` instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.12/migration/
+  latest_system_state["sensor_data"] = data.dict()
+INFO:     127.0.0.1:36558 - "POST /update_sensors HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [25788]

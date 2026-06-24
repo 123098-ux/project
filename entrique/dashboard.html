@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENTRIQ-Lite</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        slate: { 850: '#151f32', 900: '#0f172a' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { background-color: #0f172a; background-image: radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%); background-attachment: fixed; }
+        
+        /* Glassmorphism Card */
+        .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Neon Glows */
+        .glow-text-green { text-shadow: 0 0 10px rgba(52, 211, 153, 0.5); }
+        .glow-text-red { text-shadow: 0 0 10px rgba(248, 113, 113, 0.5); }
+        .glow-border { box-shadow: 0 0 15px rgba(56, 189, 248, 0.15); }
+
+        /* Animations */
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        
+        .xai-bar { transition: width 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        
+        .offline-overlay { filter: grayscale(100%) brightness(0.5); pointer-events: none; transition: 0.3s; }
+    </style>
+</head>
+<body class="text-slate-200 p-4 md:p-8 min-h-screen">
+
+    <div class="max-w-7xl mx-auto">
+        
+        <header class="mb-8 flex flex-col md:flex-row justify-between items-center glass-panel p-5 rounded-2xl glow-border">
+            <div class="flex items-center mb-4 md:mb-0">
+                <div class="bg-blue-600/20 border border-blue-500/30 p-3 rounded-xl mr-5 text-blue-400">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-cyan-300">ENTRIQ-Lite</h1>
+                    <p class="text-xs text-blue-300/70 uppercase font-semibold tracking-[0.2em] mt-1">Intelligent Energy Core</p>
+                </div>
+            </div>
+            <div class="text-right">
+                <div id="live-clock" class="text-3xl font-mono font-bold text-white tracking-widest">--:--:--</div>
+                <div id="live-date" class="text-xs text-slate-400 font-medium uppercase tracking-wide mt-1">Loading System...</div>
+            </div>
+        </header>
+
+        <div class="flex justify-center mb-8">
+            <div id="status-bar" class="px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest bg-slate-800 border border-slate-700 text-slate-400 shadow-lg transition-all duration-300 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-slate-500 animate-pulse"></span> Connecting...
+            </div>
+        </div>
+
+        <div id="main-grid" class="grid grid-cols-1 lg:grid-cols-3 gap-6 transition-all duration-300">
+            
+            <div class="glass-panel p-6 rounded-2xl relative overflow-hidden group">
+                <div class="absolute top-0 left-0 w-1 h-full bg-gradient-to-b from-blue-500 to-cyan-500"></div>
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-cyan-400 uppercase text-xs font-bold tracking-widest flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                        Telemetry
+                    </h2>
+                    <span class="px-2 py-0.5 rounded text-[10px] bg-blue-900/50 text-blue-300 border border-blue-500/20">LIVE</span>
+                </div>
+                
+                <div class="flex items-center justify-between bg-slate-800/50 p-5 rounded-xl mb-6 border border-slate-700/50 hover:border-blue-500/30 transition-colors">
+                    <div class="flex items-center gap-4">
+                        <span id="weather-icon" class="text-4xl filter drop-shadow-lg">☁️</span>
+                        <div>
+                            <span id="disp-temp" class="block text-3xl font-bold text-white tracking-tight">--°C</span>
+                            <span id="weather-text" class="text-xs text-slate-400 font-mono">Scanning...</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="flex justify-between items-center p-3 rounded-lg bg-slate-800/30 border border-slate-700/30">
+                        <div class="flex items-center gap-3">
+                            <div class="p-1.5 rounded bg-blue-500/10 text-blue-400"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.384-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg></div>
+                            <span class="text-sm text-slate-300">Humidity</span>
+                        </div>
+                        <span id="disp-hum" class="font-mono font-bold text-blue-200">-- %</span>
+                    </div>
+
+                    <div class="flex justify-between items-center p-3 rounded-lg bg-slate-800/30 border border-slate-700/30">
+                        <div class="flex items-center gap-3">
+                            <div class="p-1.5 rounded bg-yellow-500/10 text-yellow-400"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg></div>
+                            <span class="text-sm text-slate-300">Light Intensity</span>
+                        </div>
+                        <span id="disp-lux" class="font-mono font-bold text-yellow-200">-- Lux</span>
+                    </div>
+
+                    <div class="flex justify-between items-center p-3 rounded-lg bg-slate-800/30 border border-slate-700/30">
+                        <div class="flex items-center gap-3">
+                            <div class="p-1.5 rounded bg-purple-500/10 text-purple-400"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg></div>
+                            <span class="text-sm text-slate-300">Motion</span>
+                        </div>
+                        <span id="disp-motion" class="text-xs font-bold px-2 py-1 rounded bg-slate-700 text-slate-400">--</span>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-700/50">
+                    <p class="text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-3">Power Grid Monitoring</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-amber-900/20 p-3 rounded-lg border border-amber-500/20 text-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-amber-500/5"></div>
+                            <span class="block text-[10px] text-amber-500 uppercase font-bold mb-1">Solar PV</span>
+                            <span id="disp-solar" class="text-xl font-mono font-bold text-amber-400">-- V</span>
+                        </div>
+                        <div class="bg-indigo-900/20 p-3 rounded-lg border border-indigo-500/20 text-center relative overflow-hidden">
+                            <div class="absolute inset-0 bg-indigo-500/5"></div>
+                            <span class="block text-[10px] text-indigo-400 uppercase font-bold mb-1">Main Grid</span>
+                            <span id="disp-grid" class="text-xl font-mono font-bold text-indigo-300">-- V</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="glass-panel p-6 rounded-2xl lg:col-span-2 relative border-t-2 border-indigo-500 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-end mb-6">
+                        <div>
+                            <h2 class="text-indigo-400 uppercase text-xs font-bold tracking-widest flex items-center gap-2">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                Neural Engine Decision
+                            </h2>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-[10px] text-slate-500 uppercase">Cost Efficiency</p>
+                            <p id="disp-savings" class="text-2xl font-bold text-emerald-400 glow-text-green">₹0.00</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 flex flex-col items-center justify-center hover:bg-slate-800 transition">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">Active Source</p>
+                            <p id="disp-source" class="text-lg font-extrabold text-white">--</p>
+                        </div>
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 flex flex-col items-center justify-center hover:bg-slate-800 transition">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">AC Status</p>
+                            <p id="disp-ac" class="text-lg font-bold text-white">--</p>
+                        </div>
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 flex flex-col items-center justify-center hover:bg-slate-800 transition">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">AC Profile</p>
+                            <span id="disp-mode" class="px-3 py-1 text-xs font-bold text-white bg-slate-700 rounded-full">--</span>
+                        </div>
+                        <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 flex flex-col items-center justify-center hover:bg-slate-800 transition">
+                            <p class="text-[10px] text-slate-400 font-bold uppercase mb-1">Lighting</p>
+                            <p id="disp-bulb" class="text-lg font-bold text-white">--</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-black/40 border border-slate-700/50 rounded-lg p-4 mb-6 font-mono text-sm shadow-inner relative overflow-hidden">
+                        <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 opacity-50"></div>
+                        <div class="flex gap-2 items-start">
+                            <span class="text-green-500 font-bold">➜</span>
+                            <div class="w-full">
+                                <h3 class="text-xs font-bold text-slate-500 uppercase mb-1">Smart Inference Log</h3>
+                                <p id="disp-xai-text" class="text-blue-300 leading-relaxed">System Initialization...</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800/30 p-5 rounded-xl border border-slate-700/30">
+                        <p class="text-[10px] font-bold text-slate-500 mb-4 uppercase tracking-widest">Logic Attribution (XAI)</p>
+                        <div id="xai-container" class="space-y-4">
+                            </div>
+                    </div>
+                </div>
+
+                <div id="safety-alert" class="hidden mt-6 bg-red-900/20 border-l-4 border-red-500 p-4 rounded-r shadow-lg animate-pulse flex items-center gap-4">
+                    <span class="text-2xl animate-bounce">⚠️</span>
+                    <div>
+                        <p class="font-bold text-red-400">CRITICAL SAFETY OVERRIDE</p>
+                        <p class="text-xs text-red-300/70">Automatic shutdown triggered by unstable voltage.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 glass-panel p-6 rounded-2xl border-l-4 border-slate-500">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-slate-400 uppercase text-xs font-bold tracking-widest flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        Manual Command Interface
+                    </h2>
+                    <span class="text-[10px] bg-slate-800 text-slate-400 px-3 py-1 rounded-full border border-slate-700">Priority Level: User > Safety > AI</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div>
+                        <div class="flex justify-between items-center mb-3 px-1">
+                            <span class="font-bold text-sm text-slate-300">❄️ Climate Control</span>
+                            <span id="status-ac" class="text-[10px] font-mono font-bold text-blue-400 bg-blue-900/20 px-2 py-1 rounded border border-blue-500/20">AUTO</span>
+                        </div>
+                        <div class="flex bg-slate-900/50 p-1.5 rounded-lg border border-slate-700/50">
+                            <button onclick="sendOverride('ac', 'ON')" class="flex-1 py-2 rounded-md text-xs font-bold text-slate-300 hover:bg-emerald-600/20 hover:text-emerald-400 transition hover:border hover:border-emerald-500/30">ON</button>
+                            <button onclick="sendOverride('ac', 'OFF')" class="flex-1 py-2 rounded-md text-xs font-bold text-slate-300 hover:bg-red-600/20 hover:text-red-400 transition hover:border hover:border-red-500/30">OFF</button>
+                            <button onclick="sendOverride('ac', 'AUTO')" class="flex-1 py-2 rounded-md text-xs font-bold text-white bg-slate-700 border border-slate-600 shadow-sm">AUTO</button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <div class="flex justify-between items-center mb-3 px-1">
+                            <span class="font-bold text-sm text-slate-300">💡 Illumination</span>
+                            <span id="status-bulb" class="text-[10px] font-mono font-bold text-blue-400 bg-blue-900/20 px-2 py-1 rounded border border-blue-500/20">AUTO</span>
+                        </div>
+                        <div class="flex bg-slate-900/50 p-1.5 rounded-lg border border-slate-700/50">
+                            <button onclick="sendOverride('bulb', 'ON')" class="flex-1 py-2 rounded-md text-xs font-bold text-slate-300 hover:bg-emerald-600/20 hover:text-emerald-400 transition hover:border hover:border-emerald-500/30">ON</button>
+                            <button onclick="sendOverride('bulb', 'OFF')" class="flex-1 py-2 rounded-md text-xs font-bold text-slate-300 hover:bg-red-600/20 hover:text-red-400 transition hover:border hover:border-red-500/30">OFF</button>
+                            <button onclick="sendOverride('bulb', 'AUTO')" class="flex-1 py-2 rounded-md text-xs font-bold text-white bg-slate-700 border border-slate-600 shadow-sm">AUTO</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('live-clock').innerText = now.toLocaleTimeString('en-US', { hour12: true });
+            document.getElementById('live-date').innerText = now.toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        async function sendOverride(target, state) {
+            try {
+                await fetch('/set_override', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ target: target, state: state })
+                });
+                const labelId = target === 'ac' ? 'status-ac' : 'status-bulb';
+                const labelElem = document.getElementById(labelId);
+                
+                if (state === "AUTO") {
+                    labelElem.innerText = "AUTO";
+                    labelElem.className = "text-[10px] font-mono font-bold text-blue-400 bg-blue-900/20 px-2 py-1 rounded border border-blue-500/20";
+                } else {
+                    labelElem.innerText = "MANUAL: " + state;
+                    labelElem.className = "text-[10px] font-mono font-bold text-amber-400 bg-amber-900/20 px-2 py-1 rounded border border-amber-500/20";
+                }
+                fetchData();
+            } catch (error) { console.error(error); }
+        }
+
+        async function fetchData() {
+            const statusDiv = document.getElementById('status-bar');
+            const mainGrid = document.getElementById('main-grid');
+
+            try {
+                const response = await fetch('/get_status');
+                const data = await response.json();
+                
+                // OFFLINE CHECK
+                const now = Date.now() / 1000;
+                const lastUpdate = data.last_updated || 0;
+                
+                if ((now - lastUpdate > 5) || lastUpdate === 0) {
+                    statusDiv.innerHTML = "<span class='w-2 h-2 rounded-full bg-red-500'></span> <span>OFFLINE / SIMULATOR STOPPED</span>";
+                    statusDiv.className = "px-6 py-2 rounded-full text-xs font-bold bg-red-900/30 border border-red-500/50 text-red-400 shadow-[0_0_15px_rgba(239,68,68,0.4)] flex items-center gap-2";
+                    mainGrid.classList.add("offline-overlay");
+                    return; 
+                }
+
+                // ONLINE
+                statusDiv.innerHTML = "<span class='w-2 h-2 rounded-full bg-emerald-500 animate-pulse'></span> <span>SYSTEM ONLINE & CONNECTED</span>";
+                statusDiv.className = "px-6 py-2 rounded-full text-xs font-bold bg-emerald-900/30 border border-emerald-500/50 text-emerald-400 shadow-[0_0_15px_rgba(16,185,129,0.4)] flex items-center gap-2";
+                mainGrid.classList.remove("offline-overlay");
+
+                // SENSORS
+                const sensors = data.sensor_data;
+                if(sensors) {
+                    document.getElementById('disp-temp').innerText = sensors.temperature_c.toFixed(1) + "°C";
+                    document.getElementById('disp-hum').innerText = sensors.humidity_pct.toFixed(0) + " %";
+                    document.getElementById('disp-lux').innerText = sensors.light_lux.toFixed(0) + " Lux";
+                    document.getElementById('disp-solar').innerText = sensors.solar_voltage_v.toFixed(1) + " V";
+                    document.getElementById('disp-grid').innerText = sensors.grid_voltage_v.toFixed(1) + " V";
+                    
+                    const motionElem = document.getElementById('disp-motion');
+                    motionElem.innerText = sensors.motion == 1 ? "DETECTED" : "NONE";
+                    motionElem.className = sensors.motion == 1 
+                        ? "text-[10px] font-bold px-2 py-1 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30" 
+                        : "text-[10px] font-bold px-2 py-1 rounded bg-slate-700 text-slate-500 border border-slate-600";
+
+                    const wIcon = document.getElementById('weather-icon');
+                    const wText = document.getElementById('weather-text');
+                    if (sensors.light_lux < 50) { wIcon.innerText = "🌙"; wText.innerText = "Night / Dark"; }
+                    else if (sensors.light_lux > 800) { wIcon.innerText = "☀️"; wText.innerText = "Sunny / Clear"; }
+                    else { wIcon.innerText = "☁️"; wText.innerText = "Cloudy / Overcast"; }
+                }
+
+                // AI OUTPUTS
+                const ai = data.ai_decision;
+                if(ai) {
+                    document.getElementById('disp-source').innerText = ai.power_source;
+                    const srcElem = document.getElementById('disp-source');
+                    srcElem.className = ai.power_source === "Solar" ? "text-lg font-extrabold text-amber-400 glow-text-green" : "text-lg font-extrabold text-white";
+
+                    document.getElementById('disp-savings').innerText = "₹" + ai.savings.toFixed(2);
+                    
+                    const acElem = document.getElementById('disp-ac');
+                    acElem.innerText = ai.ac_state;
+                    acElem.className = ai.ac_state === "ON" 
+                        ? "text-lg font-bold text-emerald-400 glow-text-green" 
+                        : "text-lg font-bold text-red-400 glow-text-red";
+
+                    const modeElem = document.getElementById('disp-mode');
+                    modeElem.innerText = ai.ac_mode;
+                    if(ai.ac_mode === "COOL") modeElem.className = "px-3 py-1 text-xs font-bold text-white bg-blue-600 rounded-full shadow-[0_0_10px_rgba(37,99,235,0.5)]";
+                    else if(ai.ac_mode === "ECO") modeElem.className = "px-3 py-1 text-xs font-bold text-white bg-emerald-600 rounded-full shadow-[0_0_10px_rgba(5,150,105,0.5)]";
+                    else modeElem.className = "px-3 py-1 text-xs font-bold text-slate-400 bg-slate-700 rounded-full";
+
+                    const bulbElem = document.getElementById('disp-bulb');
+                    bulbElem.innerText = ai.bulb_state;
+                    bulbElem.className = ai.bulb_state === "ON" 
+                        ? "text-lg font-bold text-yellow-400 drop-shadow-[0_0_8px_rgba(250,204,21,0.6)]" 
+                        : "text-lg font-bold text-slate-500";
+
+                    const safetyDiv = document.getElementById('safety-alert');
+                    if (ai.safety_triggered) { safetyDiv.classList.remove('hidden'); } 
+                    else { safetyDiv.classList.add('hidden'); }
+
+                    if (ai.xai_text) {
+                        document.getElementById('disp-xai-text').innerText = ai.xai_text;
+                    }
+
+                    // XAI BAR CHARTS
+                    const xaiContainer = document.getElementById('xai-container');
+                    xaiContainer.innerHTML = '';
+                    const sortedXai = Object.entries(ai.xai_explanation).sort((a,b) => b[1] - a[1]);
+                    
+                    sortedXai.slice(0, 3).forEach(([feature, score]) => {
+                        const row = document.createElement('div');
+                        row.className = "flex flex-col gap-1";
+                        row.innerHTML = `
+                            <div class="flex justify-between text-[10px] text-slate-400 uppercase font-bold">
+                                <span>${feature}</span>
+                                <span>${score.toFixed(0)}%</span>
+                            </div>
+                            <div class="w-full bg-slate-700/50 rounded-full h-1.5 overflow-hidden">
+                                <div class="bg-gradient-to-r from-blue-500 to-cyan-400 h-1.5 rounded-full xai-bar shadow-[0_0_8px_rgba(34,211,238,0.6)]" style="width: ${score}%"></div>
+                            </div>
+                        `;
+                        xaiContainer.appendChild(row);
+                    });
+                }
+            } catch (error) {
+                // Connection lost handling
+            }
+        }
+        setInterval(fetchData, 1000);
+    </script>
+</body>
+</html>

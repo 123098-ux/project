@@ -1,0 +1,195 @@
+🔷 COMPLETE PROJECT PLAN
+
+Project Title (example):
+ENTRIQ-Lite: Intelligent Energy Optimization Using LSTM for Smart Buildings
+
+1️⃣ PROBLEM STATEMENT
+
+Buildings with solar + grid power still rely on static rule-based automation, which:
+
+Cannot adapt to changing environmental patterns
+
+Fails when sensor behavior changes
+
+Does not learn user/environment trends
+
+Is hard to optimize energy efficiency dynamically
+
+2️⃣ PROJECT OBJECTIVE
+
+To build an intelligent energy management system that:
+
+Predicts optimal power source & appliance control
+
+Learns from time-series sensor data
+
+Replaces rigid rules with LSTM-based decisions
+
+Provides manual override & safety fallback
+
+Visualizes decisions via a dashboard
+
+3️⃣ SYSTEM OVERVIEW
+🔹 INPUT (From Embedded System)
+
+Only raw sensor data is mandatory:
+
+timestamp
+light_lux
+temperature_c
+humidity_pct
+solar_voltage_v
+grid_voltage_v
+motion
+
+🔹 OUTPUT (Predicted by Model)
+
+The system predicts control actions:
+
+power_source      → Solar / KSEB
+bulb_state        → ON / OFF
+ac_state          → ON / OFF
+ac_mode           → COOL / DRY / OFF
+ac_set_temperature
+safe_mode         → 0 / 1
+
+4️⃣ DATASET CREATION PLAN (VERY IMPORTANT)
+🔸 Role Split
+Embedded Engineer:
+
+✔ Collects raw sensor readings only
+✔ No logic, no rules, no labeling
+
+ML Engineer (YOU):
+
+✔ Feature engineering
+✔ Label generation
+✔ Sequence building
+✔ Model training
+
+🔹 RAW DATA FILE (From Embedded)
+timestamp,
+light_lux,
+temperature_c,
+humidity_pct,
+solar_voltage_v,
+grid_voltage_v,
+motion
+
+🔹 ENGINEERED DATASET (ML-READY)
+
+You generate:
+
+time_hour,
+light_level,
+temp_level,
+humidity_level,
+solar_ok,
+grid_ok,
+motion,
+prev_power_source,
+prev_bulb_state,
+prev_ac_state,
+target_power_source,
+target_bulb_state,
+target_ac_state,
+target_ac_mode,
+target_ac_temp,
+safe_mode
+
+
+👉 LSTM NEEDS PREVIOUS STATE — this is key
+
+5️⃣ WHY LSTM IS USED (JUSTIFICATION)
+Reason	Explanation
+Time-dependent	Sensor data changes over time
+Stateful behavior	Power switching depends on past state
+Motion timeout	Needs memory
+Pattern learning	Learns solar availability patterns
+Better than rules	Generalizes unseen cases
+6️⃣ MODEL ARCHITECTURE
+🔹 LSTM Pipeline
+Sensor Sequence (last 10–30 timesteps)
+        ↓
+Feature Encoder
+        ↓
+LSTM Layers
+        ↓
+Dense Output Heads
+
+🔹 Output Heads
+
+Power Source (Softmax)
+
+Bulb ON/OFF (Sigmoid)
+
+AC ON/OFF (Sigmoid)
+
+AC Mode (Softmax)
+
+AC Temperature (Regression)
+
+7️⃣ TRAINING STRATEGY
+🔸 Label Creation
+
+Initial labels are created using:
+
+Your existing rule logic
+
+Gradually improved using:
+
+Model predictions
+
+Human validation
+
+This is called Rule-Guided Learning ✔
+
+8️⃣ SAFETY & FALLBACK DESIGN
+Condition	Action
+Sensor missing	Safe mode ON
+Voltage unstable	Switch to KSEB
+Solar insufficient	AC OFF
+Manual override	Ignore ML
+
+⚠️ ML never bypasses safety rules
+
+9️⃣ SYSTEM FLOW (REAL IMPLEMENTATION)
+Sensors → Backend API → Feature Builder
+         ↓
+      LSTM Model
+         ↓
+  Decision Controller
+         ↓
+ Relay Commands + Dashboard Update
+
+🔟 DASHBOARD MODULE
+Displays:
+
+Live sensor data
+
+Power source usage
+
+AC & light status
+
+Energy savings
+
+Model confidence
+
+Manual override toggle
+
+Tech Stack:
+
+Frontend: React / Next.js
+
+Backend: FastAPI / Flask
+
+Charts: Recharts / Chart.js
+
+Real-time: WebSocket
+
+1️⃣1️⃣ EVALUATION METRICS
+Component	Metric
+Power source	Accuracy
+Appliance control	F1-score
+AC temperature	MAE
+Energy efficiency	% Solar utilization
